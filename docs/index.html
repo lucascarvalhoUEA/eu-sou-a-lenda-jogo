@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eu Sou a Lenda — O Jogo | GDD &amp; Protótipo Godot</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/sprites/icon.png" />
+</head>
+<body>
+  <nav>
+    <a class="brand" href="#top">EU SOU A LENDA</a>
+    <div class="nav-links">
+      <a href="#ficha">Ficha &amp; Plot</a>
+      <a href="#controles">Controles &amp; Movimento</a>
+      <a href="#mecanicas">Mecânicas</a>
+      <a href="#storytelling">Storytelling</a>
+      <a href="#galeria">Galeria Godot</a>
+      <a href="#jogar">Demo Web</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <span class="tag">GODOT ENGINE 4.7.2 &bull; ASSETS 100% AUTORAIS</span>
+      <h1>EU SOU A LENDA</h1>
+      <p class="lead">
+        Um jogo de <strong>Survival Horror Top-Down 2D</strong> e investigação científica adaptado fielmente do clássico literário de <strong>Richard Matheson (1954)</strong>.
+        Game Design por <strong>Lucas Carvalho</strong>.
+      </p>
+      <p class="quote-line">“— Sai de casa, Neville!”</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#jogar">Testar Demo no Navegador</a>
+        <a class="btn btn-secondary" href="#mecanicas">Explorar o GDD Completo</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="ficha">
+    <div class="container">
+      <h2>Ficha Técnica &amp; Plot do Jogo</h2>
+      <p class="sec-sub">Identidade do projeto e premissa adaptada dos quatro atos do romance.</p>
+
+      <div class="specs">
+        <div class="spec-item"><small>Nome</small><strong>Eu Sou a Lenda</strong></div>
+        <div class="spec-item"><small>Game Designer</small><strong>Lucas Carvalho</strong></div>
+        <div class="spec-item"><small>Gênero</small><strong>Survival Horror / Mistério Científico 2D</strong></div>
+        <div class="spec-item"><small>Plataforma</small><strong>PC (Godot 4.7.2) &amp; Web</strong></div>
+        <div class="spec-item"><small>Faixa Etária</small><strong>14+ anos</strong></div>
+        <div class="spec-item"><small>Público-Alvo</small><strong>Fãs de survival horror indie &amp; sci-fi</strong></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Plot — Cimarron Street (1976–1979)</h3>
+          <p>
+            Após tempestades de poeira e uma praga bacteriana devastarem Los Angeles, <strong>Robert Neville</strong> descobre-se o último ser humano não infectado.
+            Durante o dia, enquanto os vampiros dormem em coma, ele percorre casas abandonadas, a <em>Sears</em> e o cemitério de Virgínia em busca de madeira, alho, gasolina e amostras de sangue.
+            À noite, barricado em casa, enfrenta o cerco liderado pelo antigo vizinho <strong>Ben Cortman</strong>.
+          </p>
+        </div>
+        <div class="card gold">
+          <h3>Os 4 Atos da Campanha</h3>
+          <ul>
+            <li><strong>Ato I (Jan/1976):</strong> Rotina de sobrevivência e descoberta da luz solar na Cripta de Virgínia.</li>
+            <li><strong>Ato II (Mar–Abr/1976):</strong> Pesquisa do bacilo <em>Vampiris</em> no microscópio e o arco emocionante do Cachorro.</li>
+            <li><strong>Ato III (Jun/1978):</strong> O encontro com <strong>Ruth</strong> no bosque e a revelação da mutação.</li>
+            <li><strong>Ato IV (Jan/1979):</strong> Os Homens de Preto e a inversão final: <em>“Eu sou a lenda.”</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controles">
+    <div class="container">
+      <h2>Controles &amp; Movimentação</h2>
+      <p class="sec-sub">Suporte completo a Teclado + Mouse e Joystick/Gamepad.</p>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card green">
+          <h3>5 Estados de Movimentação</h3>
+          <ul>
+            <li><strong>Caminhar (8 direções):</strong> 80 px/s, ruído moderado — regenera Vigor.</li>
+            <li><strong>Correr / Sprint (Shift):</strong> 132 px/s — vital às 17:30 antes do pôr do sol, mas acorda adormecidos.</li>
+            <li><strong>Esgueirar / Furtivo (C / Ctrl):</strong> 44 px/s, ruído mínimo — não acorda vampiros nem assusta o cachorro.</li>
+            <li><strong>Esquiva / Dash (Espaço):</strong> Arrancada rápida (235 px/s) com breves quadros de invulnerabilidade.</li>
+            <li><strong>Mira 360° Independente:</strong> Lanterna, estaca e pistola apontam para o mouse ou analógico direito.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dica Tática do Livro</h3>
+          <p>
+            Beber <strong>Uísque</strong> [4] recupera Sanidade rapidamente, mas aplica uma leve oscilação nos controles de direção por 7 segundos — exigindo equilíbrio entre calma psicológica e precisão de movimento!
+          </p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Ação</th><th>Teclado / Mouse</th><th>Joystick</th><th>Função</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mover</td><td>WASD / Setas</td><td>Analógico Esq.</td><td>Locomoção em 8 direções</td></tr>
+          <tr><td>Correr / Esgueirar</td><td>Shift / C ou Ctrl</td><td>Botão B / LB</td><td>Velocidade vs. silêncio</td></tr>
+          <tr><td>Esquiva (Dash)</td><td>Espaço</td><td>Botão A</td><td>Desvio rápido de cercos</td></tr>
+          <tr><td>Estaca / Usar Item</td><td>Clique Esq. / J</td><td>RB</td><td>Ataque corpo a corpo ou item ativo</td></tr>
+          <tr><td>Atirar (Pistola)</td><td>Clique Dir. / K</td><td>LT</td><td>Atordoa mortos-vivos; fere vivos</td></tr>
+          <tr><td>Interagir / Lanterna</td><td>E / F</td><td>Botão X / Y</td><td>Tábuas, alho, microscópio, vitrola, luz</td></tr>
+          <tr><td>Diário &amp; Mapa</td><td>Tab / M</td><td>Back / Select</td><td>Notas do bacilo e mapa da rua</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mecanicas">
+    <div class="container">
+      <h2>As 7 Mecânicas do Jogo</h2>
+      <p class="sec-sub">Clique em cada aba para ver a explicação didática passo a passo e sua origem no livro.</p>
+      <div class="tabs" id="mech-tabs"></div>
+      <div id="mech-content"></div>
+    </div>
+  </section>
+
+  <section id="storytelling">
+    <div class="container">
+      <h2>Storytelling: Como o Livro Virou Jogo</h2>
+      <p class="sec-sub">Aplicação da estrutura de 3 Atos, Jornada do Herói e decisões de adaptação literária.</p>
+      <div class="grid-3">
+        <div class="card green">
+          <h3>O que foi Mantido</h3>
+          <p>
+            Toda a geografia da <strong>Cimarron Street</strong> (casa, estufa, gerador, casas vizinhas queimadas, Casa do Cortman com sofá vermelho, Sears, Vala de Fogo, Bosque e Cripta de Virgínia), a ciência real do bacilo <em>Vampiris</em> e o final verdadeiro do livro.
+          </p>
+        </div>
+        <div class="card gold">
+          <h3>O que foi Adaptado</h3>
+          <p>
+            Os 3 anos do livro (1976–1979) foram condensados em 4 Atos jogáveis. O monólogo interno de Neville foi traduzido na barra de <strong>Sanidade</strong>, na Vitrola com Beethoven e na Lista do Dia no HUD.
+          </p>
+        </div>
+        <div class="card">
+          <h3>O que foi Simplificado</h3>
+          <p>
+            Capítulos longos de pesquisa na biblioteca e testes repetidos (câmara de vácuo, água corrente) foram unificados nos marcos do <strong>Microscópio</strong> para manter o ritmo tenso entre exploração diurna e cerco noturno.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <h2>Galeria Real do Protótipo Godot 4.7.2 &amp; Sprites Autorais</h2>
+      <p class="sec-sub">Capturas diretas da engine rodando em placa gráfica + folha de sprites desenhados pixel a pixel.</p>
+      <div class="grid-3">
+        <div>
+          <img class="gallery-shot pixel" src="assets/screens/snap_menu.png" alt="Menu Principal de Eu Sou a Lenda no Godot" />
+          <small style="color:var(--muted)">Menu Principal com arte de capa em pixel art</small>
+        </div>
+        <div>
+          <img class="gallery-shot pixel" src="assets/screens/snap_day.png" alt="Gameplay diurno dentro da casa de Robert Neville" />
+          <small style="color:var(--muted)">Dia: Casa na Cimarron Street, HUD, Lista do Dia e Hotbar</small>
+        </div>
+        <div>
+          <img class="gallery-shot pixel" src="assets/screens/snap_night.png" alt="Cerco noturno de Ben Cortman com lanterna" />
+          <small style="color:var(--muted)">Noite: Lanterna direcional e Ben Cortman (“— Sai de casa, Neville!”)</small>
+        </div>
+      </div>
+
+      <div class="sprite-strip">
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/neville.png" alt="Robert Neville" />Neville</div>
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/cortman.png" alt="Ben Cortman" />Cortman</div>
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/vampire.png" alt="Vampiro" />Vampiro</div>
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/vampire_f.png" alt="Vampira" />Vampira</div>
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/ruth.png" alt="Ruth" />Ruth</div>
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/dog.png" alt="Cachorro" />Cachorro</div>
+        <div class="sprite-badge"><img class="pixel" src="assets/sprites/society.png" alt="Nova Sociedade" />Sociedade</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jogar">
+    <div class="container">
+      <h2>Protótipo Web Interativo (Cimarron Street)</h2>
+      <p class="sec-sub">Teste diretamente no navegador com os mesmos sprites e áudios do jogo Godot. Para a campanha completa dos 4 Atos, execute a pasta <code>game/</code> no Godot 4.7.2.</p>
+      <div class="demo-wrap">
+        <canvas id="demo-canvas" width="480" height="270"></canvas>
+        <div class="demo-bar">
+          <span><strong>WASD/Setas:</strong> Mover</span>
+          <span><strong>Shift:</strong> Correr</span>
+          <span><strong>Espaço:</strong> Dash</span>
+          <span><strong>E:</strong> Tábuas / Alho / Vitrola / Bancada</span>
+          <span><strong>Clique Esq.:</strong> Cravar Estaca</span>
+          <span><strong>F:</strong> Lanterna</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Eu Sou a Lenda</strong> — Projeto de Game Design por <strong>Lucas Carvalho</strong> &bull; Baseado na obra de Richard Matheson (1954).</p>
+      <p style="margin-top:0.4rem;">
+        Publicado via <a href="https://docs.github.com/pt/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Pages</a> (pasta <code>/docs</code>) &bull; Protótipo completo em <code>game/</code> (Godot 4.7.2) &bull; GDD em <code>GDD_Eu_Sou_a_Lenda.pptx</code>
+      </p>
+    </div>
+  </footer>
+
+  <script src="web_demo.js"></script>
+</body>
+</html>

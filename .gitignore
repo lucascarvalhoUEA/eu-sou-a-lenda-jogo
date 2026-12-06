@@ -1,0 +1,10 @@
+# Não subir o livro nem o executável do Godot
+Eu Sou a Lenda - Richard Matheson.pdf
+*.pdf
+Godot_v4.7.2-stable_win64.exe/
+*.exe
+
+# Cache local do Godot e temporários
+game/.godot/
+.DS_Store
+Thumbs.db

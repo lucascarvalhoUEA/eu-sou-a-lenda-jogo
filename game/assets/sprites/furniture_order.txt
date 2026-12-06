@@ -1,0 +1,17 @@
+microscope
+workbench
+generator
+phonograph
+bed
+shelf
+shelf_empty
+fridge
+armchair
+bar
+bowl
+bowl_full
+crate
+woodpile
+coffin
+barrel
+trash
