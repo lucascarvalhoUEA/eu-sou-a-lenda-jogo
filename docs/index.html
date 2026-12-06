@@ -182,17 +182,36 @@
 
   <section id="jogar">
     <div class="container">
-      <h2>Protótipo Web Interativo (Cimarron Street)</h2>
-      <p class="sec-sub">Teste diretamente no navegador com os mesmos sprites e áudios do jogo Godot. Para a campanha completa dos 4 Atos, execute a pasta <code>game/</code> no Godot 4.7.2.</p>
+      <h2>Jogar Agora — Versão Completa (Godot 4.7.2)</h2>
+      <p class="sec-sub">Jogo completo exportado diretamente da Godot Engine 4.7.2 para WebAssembly (Campanha dos 4 Atos + Modo Sobrevivência Livre + Diário Científico).</p>
       <div class="demo-wrap">
-        <canvas id="demo-canvas" width="480" height="270"></canvas>
+        <div id="godot-launcher" style="position:relative;width:100%;max-width:960px;aspect-ratio:16/9;background:#0a090e url('assets/sprites/title_art.png') center/cover no-repeat;border:2px solid var(--blood);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.9rem;padding:1.5rem;text-align:center;">
+          <div style="position:absolute;inset:0;background:rgba(10,9,14,0.58);border-radius:6px;"></div>
+          <div style="position:relative;z-index:2;">
+            <h3 style="color:var(--red);font-size:1.8rem;margin-bottom:0.4rem;text-shadow:0 3px 12px #000;">EU SOU A LENDA</h3>
+            <p style="color:var(--text);margin-bottom:1.1rem;font-size:0.95rem;">Clique abaixo para carregar o jogo completo da Godot no navegador (~40 MB).</p>
+            <div class="btn-row" style="justify-content:center;">
+              <button class="btn btn-primary" onclick="launchGodotGame()">&#9654; Carregar Jogo Aqui</button>
+              <a class="btn btn-secondary" href="play/index.html" target="_blank" rel="noopener">Abrir em Tela Cheia / Nova Aba</a>
+            </div>
+          </div>
+        </div>
+        <div id="godot-frame-box" style="display:none;width:100%;max-width:960px;">
+          <iframe id="godot-frame" title="Eu Sou a Lenda - Godot Web" style="width:100%;aspect-ratio:16/9;border:2px solid var(--blood);border-radius:8px;background:#09090d;" allow="autoplay; fullscreen; gamepad"></iframe>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.5rem;flex-wrap:wrap;gap:0.5rem;">
+            <small style="color:var(--muted)">Dica: clique dentro da tela do jogo para capturar teclado/mouse.</small>
+            <a class="btn btn-secondary" style="padding:0.4rem 0.9rem;font-size:0.84rem;" href="play/index.html" target="_blank" rel="noopener">Abrir em Tela Cheia</a>
+          </div>
+        </div>
         <div class="demo-bar">
           <span><strong>WASD/Setas:</strong> Mover</span>
           <span><strong>Shift:</strong> Correr</span>
+          <span><strong>C/Ctrl:</strong> Furtivo</span>
           <span><strong>Espaço:</strong> Dash</span>
-          <span><strong>E:</strong> Tábuas / Alho / Vitrola / Bancada</span>
-          <span><strong>Clique Esq.:</strong> Cravar Estaca</span>
+          <span><strong>E:</strong> Interagir</span>
+          <span><strong>Clique Esq./Dir.:</strong> Estaca / Pistola</span>
           <span><strong>F:</strong> Lanterna</span>
+          <span><strong>Tab/M:</strong> Diário &amp; Mapa</span>
         </div>
       </div>
     </div>
@@ -207,6 +226,15 @@
     </div>
   </footer>
 
-  <script src="web_demo.js?v=2"></script>
+  <script>
+    function launchGodotGame() {
+      document.getElementById('godot-launcher').style.display = 'none';
+      const box = document.getElementById('godot-frame-box');
+      const frame = document.getElementById('godot-frame');
+      frame.src = 'play/index.html';
+      box.style.display = 'block';
+    }
+  </script>
+  <script src="web_demo.js?v=3"></script>
 </body>
 </html>
