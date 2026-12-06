@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     MECH_DATA.forEach((m, i) => {
       const b = document.createElement('button');
       b.className = 'tab-btn' + (i === 0 ? ' active' : '');
-      b.textContent = `${i + 1}. ` + m.title.split(':')[1].split('(')[0].trim();
+      b.textContent = `${i + 1}. ` + m.title.replace(/^\d+\.\s*/, '').split('(')[0].trim();
       b.onclick = () => renderMechTab(i);
       tabs.appendChild(b);
     });
@@ -316,8 +316,12 @@ function initWebDemo() {
     }
   }
 
+  function readyImg(im) {
+    return im && im.complete && im.naturalWidth > 0;
+  }
+
   function drawTile(idx, x, y) {
-    if (imgs.tiles.complete) ctx.drawImage(imgs.tiles, idx * 16, 0, 16, 16, x, y, 16, 16);
+    if (readyImg(imgs.tiles)) ctx.drawImage(imgs.tiles, idx * 16, 0, 16, 16, x, y, 16, 16);
   }
 
   function draw() {
@@ -336,7 +340,7 @@ function initWebDemo() {
     for (let y = 80; y < 144; y += 16) { drawTile(13, 136, y); drawTile(13, 328, y); }
 
     // Mobília
-    if (imgs.furniture.complete) {
+    if (readyImg(imgs.furniture)) {
       ctx.drawImage(imgs.furniture, 3 * 16, 0, 16, 16, vitrola.x - 8, vitrola.y - 8, 16, 16);
       ctx.drawImage(imgs.furniture, 1 * 16, 0, 16, 16, bancada.x - 8, bancada.y - 8, 16, 16);
     }
@@ -344,14 +348,14 @@ function initWebDemo() {
     // Janelas/Porta + Alho
     openings.forEach((op, i) => {
       const sheet = op.isDoor ? imgs.door : imgs.window;
-      if (sheet.complete) ctx.drawImage(sheet, state.boards[i] * 16, 0, 16, 16, op.x - 8, op.y - 8, 16, 16);
-      if (state.garlics[i] && imgs.items.complete) ctx.drawImage(imgs.items, 16, 0, 16, 16, op.x + 2, op.y - 12, 12, 12);
+      if (readyImg(sheet)) ctx.drawImage(sheet, state.boards[i] * 16, 0, 16, 16, op.x - 8, op.y - 8, 16, 16);
+      if (state.garlics[i] && readyImg(imgs.items)) ctx.drawImage(imgs.items, 16, 0, 16, 16, op.x + 2, op.y - 12, 12, 12);
     });
 
     // Inimigos
     for (const en of state.enemies) {
       const sheet = en.kind === 'cortman' ? imgs.cortman : imgs.vampire;
-      if (sheet.complete) ctx.drawImage(sheet, 0, 0, 16, 16, en.x - 8, en.y - 8, 16, 16);
+      if (readyImg(sheet)) ctx.drawImage(sheet, 0, 0, 16, 16, en.x - 8, en.y - 8, 16, 16);
       if (en.say) {
         ctx.fillStyle = '#ff524a'; ctx.font = 'bold 8px sans-serif';
         ctx.fillText(en.say, en.x - 36, en.y - 12);
@@ -360,7 +364,7 @@ function initWebDemo() {
 
     // Neville
     const p = state.player;
-    if (imgs.neville.complete) {
+    if (readyImg(imgs.neville)) {
       const fr = p.dir * 3 + Math.floor(p.frame);
       ctx.drawImage(imgs.neville, fr * 16, 0, 16, 16, p.x - 8, p.y - 8, 16, 16);
     }
